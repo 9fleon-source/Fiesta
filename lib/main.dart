@@ -19,7 +19,7 @@ class FiestaBy4kApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Fiesta By4K',
+      title: 'Fiesta By4K.app',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
@@ -56,7 +56,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).height < 500;
+
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           Positioned.fill(child: _buildActiveMode()),
@@ -71,43 +74,50 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // Minimalist 3-button bottom mode selector
           Positioned(
-            left: 16,
-            right: 16,
-            bottom: 18,
+            left: 12,
+            right: 12,
+            bottom: compact ? 8 : 18,
             child: SafeArea(
               top: false,
               child: Center(
-                child: Container(
-                  padding: const EdgeInsets.all(5),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.72),
-                    borderRadius: BorderRadius.circular(30),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.14),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Container(
+                    padding: EdgeInsets.all(compact ? 4 : 5),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.72),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.14),
+                      ),
                     ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _ModeButton(
-                        icon: Icons.flash_on_rounded,
-                        label: 'Estrobo',
-                        selected: _mode == _AppMode.strobe,
-                        onTap: () => setState(() => _mode = _AppMode.strobe),
-                      ),
-                      _ModeButton(
-                        icon: Icons.palette_rounded,
-                        label: 'Fiesta',
-                        selected: _mode == _AppMode.partyRgb,
-                        onTap: () => setState(() => _mode = _AppMode.partyRgb),
-                      ),
-                      _ModeButton(
-                        icon: Icons.text_fields_rounded,
-                        label: 'Letrero',
-                        selected: _mode == _AppMode.ledSign,
-                        onTap: () => setState(() => _mode = _AppMode.ledSign),
-                      ),
-                    ],
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _ModeButton(
+                          icon: Icons.flash_on_rounded,
+                          label: 'Estrobo',
+                          compact: compact,
+                          selected: _mode == _AppMode.strobe,
+                          onTap: () => setState(() => _mode = _AppMode.strobe),
+                        ),
+                        _ModeButton(
+                          icon: Icons.palette_rounded,
+                          label: 'Fiesta',
+                          compact: compact,
+                          selected: _mode == _AppMode.partyRgb,
+                          onTap: () =>
+                              setState(() => _mode = _AppMode.partyRgb),
+                        ),
+                        _ModeButton(
+                          icon: Icons.text_fields_rounded,
+                          label: 'Letrero',
+                          compact: compact,
+                          selected: _mode == _AppMode.ledSign,
+                          onTap: () => setState(() => _mode = _AppMode.ledSign),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -123,12 +133,14 @@ class _ModeButton extends StatelessWidget {
   const _ModeButton({
     required this.icon,
     required this.label,
+    required this.compact,
     required this.selected,
     required this.onTap,
   });
 
   final IconData icon;
   final String label;
+  final bool compact;
   final bool selected;
   final VoidCallback onTap;
 
@@ -138,7 +150,10 @@ class _ModeButton extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? 14 : 16,
+          vertical: compact ? 7 : 10,
+        ),
         decoration: BoxDecoration(
           color: selected
               ? Colors.white.withValues(alpha: 0.18)
@@ -150,7 +165,7 @@ class _ModeButton extends StatelessWidget {
           children: [
             Icon(
               icon,
-              size: 18,
+              size: compact ? 16 : 18,
               color: selected ? Colors.white : Colors.white54,
             ),
             const SizedBox(width: 6),
@@ -158,7 +173,7 @@ class _ModeButton extends StatelessWidget {
               label,
               style: TextStyle(
                 color: selected ? Colors.white : Colors.white54,
-                fontSize: 13,
+                fontSize: compact ? 12 : 13,
                 fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
               ),
             ),

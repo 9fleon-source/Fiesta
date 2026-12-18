@@ -92,134 +92,155 @@ class _PartyRgbModeState extends State<PartyRgbMode>
             child: child,
           );
         },
-        child: Column(
-          children: [
-            Expanded(
-              child: !_isRunning
-                  ? Center(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            GestureDetector(
-                              onTap: _startSynced,
-                              child: Container(
-                                width: 136,
-                                height: 136,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: const LinearGradient(
-                                    colors: [
-                                      Color(0xFFFF0000),
-                                      Color(0xFFFF6A00),
-                                    ],
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.redAccent
-                                          .withValues(alpha: 0.4),
-                                      blurRadius: 32,
-                                      spreadRadius: 4,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final compact = constraints.maxHeight < 460;
+            final buttonSize = compact ? 92.0 : 136.0;
+
+            return Column(
+              children: [
+                Expanded(
+                  child: !_isRunning
+                      ? Center(
+                          child: SingleChildScrollView(
+                            padding: EdgeInsets.only(top: compact ? 44 : 56),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                GestureDetector(
+                                  onTap: _startSynced,
+                                  child: Container(
+                                    width: buttonSize,
+                                    height: buttonSize,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          Color(0xFFFF0000),
+                                          Color(0xFFFF6A00),
+                                        ],
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.redAccent
+                                              .withValues(alpha: 0.4),
+                                          blurRadius: 28,
+                                          spreadRadius: 3,
+                                        ),
+                                      ],
                                     ),
-                                  ],
+                                    child: Icon(
+                                      Icons.play_arrow_rounded,
+                                      size: buttonSize * 0.48,
+                                      color: Colors.white,
+                                    ),
+                                  ),
                                 ),
-                                child: const Icon(
-                                  Icons.play_arrow_rounded,
-                                  size: 64,
-                                  color: Colors.white,
+                                SizedBox(height: compact ? 10 : 16),
+                                Text(
+                                  'Iniciar Fiesta RGB',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: compact ? 15 : 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
+                                const SizedBox(height: 4),
+                                const Text(
+                                  'Todos inician en rojo al pulsar al tiempo',
+                                  style: TextStyle(
+                                    color: Colors.white54,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                AnimatedOpacity(
+                  opacity: _showControls ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 200),
+                  child: IgnorePointer(
+                    ignoring: !_showControls,
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 520),
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            20,
+                            0,
+                            20,
+                            compact ? 58 : 96,
+                          ),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: compact ? 4 : 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.55),
+                              borderRadius: BorderRadius.circular(24),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.16),
                               ),
                             ),
-                            const SizedBox(height: 16),
-                            const Text(
-                              'Iniciar Fiesta RGB',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            child: Row(
+                              children: [
+                                if (_isRunning)
+                                  IconButton(
+                                    onPressed: _stop,
+                                    visualDensity: compact
+                                        ? VisualDensity.compact
+                                        : VisualDensity.standard,
+                                    tooltip: 'Detener y reiniciar',
+                                    icon: const Icon(
+                                      Icons.stop_rounded,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                else
+                                  const Padding(
+                                    padding: EdgeInsets.only(left: 6, right: 8),
+                                    child: Icon(
+                                      Icons.palette_rounded,
+                                      color: Colors.white70,
+                                      size: 18,
+                                    ),
+                                  ),
+                                Text(
+                                  '${_speed.toStringAsFixed(1)}x',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Slider(
+                                    value: _speed,
+                                    min: 0.3,
+                                    max: 4.0,
+                                    activeColor: Colors.white,
+                                    inactiveColor:
+                                        Colors.white.withValues(alpha: 0.25),
+                                    onChanged: _updateSpeed,
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 6),
-                            const Text(
-                              'Todos inician en rojo al pulsar al tiempo',
-                              style: TextStyle(
-                                color: Colors.white54,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
-                    )
-                  : const SizedBox.shrink(),
-            ),
-            AnimatedOpacity(
-              opacity: _showControls ? 1.0 : 0.0,
-              duration: const Duration(milliseconds: 200),
-              child: IgnorePointer(
-                ignoring: !_showControls,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 108),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.55),
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.16),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        if (_isRunning)
-                          IconButton(
-                            onPressed: _stop,
-                            tooltip: 'Detener y reiniciar',
-                            icon: const Icon(
-                              Icons.stop_rounded,
-                              color: Colors.white,
-                            ),
-                          )
-                        else
-                          const Padding(
-                            padding: EdgeInsets.only(left: 6, right: 8),
-                            child: Icon(
-                              Icons.palette_rounded,
-                              color: Colors.white70,
-                              size: 18,
-                            ),
-                          ),
-                        Text(
-                          '${_speed.toStringAsFixed(1)}x',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Expanded(
-                          child: Slider(
-                            value: _speed,
-                            min: 0.3,
-                            max: 4.0,
-                            activeColor: Colors.white,
-                            inactiveColor:
-                                Colors.white.withValues(alpha: 0.25),
-                            onChanged: _updateSpeed,
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                 ),
-              ),
-            ),
-          ],
+              ],
+            );
+          },
         ),
       ),
     );

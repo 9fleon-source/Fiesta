@@ -1,12 +1,12 @@
 {
-    "name": "Fiesta By4K",
+    "name": "Fiesta By4K.app",
     "short_name": "By4K",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0A0A0F",
     "theme_color": "#0A0A0F",
     "description": "Estroboscopio LED, modo fiesta RGB y letrero LED por @by4k.app.",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

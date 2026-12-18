@@ -8,11 +8,17 @@ class By4kHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).height < 500;
+    final logoSize = compact ? 26.0 : 34.0;
+
     return SafeArea(
       bottom: false,
       child: Center(
         child: Padding(
-          padding: const EdgeInsets.only(top: 10, bottom: 8),
+          padding: EdgeInsets.only(
+            top: compact ? 6 : 10,
+            bottom: compact ? 4 : 8,
+          ),
           child: Material(
             color: Colors.black.withValues(alpha: 0.55),
             borderRadius: BorderRadius.circular(28),
@@ -20,7 +26,10 @@ class By4kHeader extends StatelessWidget {
               onTap: openBy4kInstagram,
               borderRadius: BorderRadius.circular(28),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                padding: EdgeInsets.symmetric(
+                  horizontal: compact ? 11 : 14,
+                  vertical: compact ? 4 : 6,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(28),
                   border: Border.all(
@@ -31,20 +40,20 @@ class By4kHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(compact ? 8 : 10),
                       child: Image.asset(
                         'assets/images/by4k_logo.jpg',
-                        width: 34,
-                        height: 34,
+                        width: logoSize,
+                        height: logoSize,
                         fit: BoxFit.cover,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    const Text(
+                    SizedBox(width: compact ? 8 : 10),
+                    Text(
                       '@by4k.app',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 15,
+                        fontSize: compact ? 13 : 15,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.4,
                       ),
